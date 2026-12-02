@@ -331,14 +331,28 @@ function StoryIntro() {
       </article>
 
       <article className="story-slide story-slide--n4" aria-labelledby="store-title">
-        <div className="story-ml">
-          <img src="/starke-parts-logo.png" alt="Stärke Parts" className="story-ml__logo story-appear" loading="lazy" decoding="async" />
-          <div className="story-ml__content story-appear">
+        <div className="store-showcase">
+          <div className="store-showcase__copy">
             <Eyebrow light>{t("store.eyebrow")}</Eyebrow>
-            <h3 id="store-title">{t("store.title")}</h3>
+            <h3 id="store-title">{t("store.title")}<br /><em>{t("store.titleAccent")}</em></h3>
             <p>{t("store.text")}</p>
-            <a className="story-ml__link" href="https://loja.starkeparts.com" target="_blank" rel="noreferrer">{t("store.cta")}</a>
+            <a className="store-showcase__cta" href="https://loja.starkeparts.com" target="_blank" rel="noreferrer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z" /><path d="M8 8V6a4 4 0 0 1 8 0v2" /></svg>
+              {t("store.cta")}
+            </a>
+            <span className="store-showcase__address">loja.starkeparts.com</span>
+            <div className="store-showcase__categories" aria-label={t("store.categories")}>
+              <span>{t("store.brakes")}</span><span>{t("store.suspension")}</span><span>{t("store.filters")}</span>
+            </div>
           </div>
+          <figure className="store-showcase__visual">
+            <img src="/autoparts-hero.webp" alt={t("store.imageAlt")} loading="lazy" decoding="async" width="1672" height="941" />
+            <figcaption>
+              <span>STÄRKE PARTS</span>
+              <strong>{t("store.caption")}</strong>
+              <small>PREMIUM AUTOMOTIVE</small>
+            </figcaption>
+          </figure>
         </div>
       </article>
     </div>

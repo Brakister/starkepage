@@ -146,12 +146,19 @@ export const copy: Record<string, Bilingual> = {
   "intro4.badge": { pt: "LOJA OFICIAL", en: "OFFICIAL STORE" },
 
   "store.eyebrow": { pt: "LOJA ONLINE STÄRKE PARTS", en: "STÄRKE PARTS ONLINE STORE" },
-  "store.title": { pt: "Conheça nossa loja", en: "Explore our store" },
+  "store.title": { pt: "Conheça nossa", en: "Explore our" },
+  "store.titleAccent": { pt: "loja.", en: "store." },
   "store.text": {
-    pt: "Encontre as peças para o seu veículo na nossa loja online.",
-    en: "Find parts for your vehicle in our online store.",
+    pt: "A peça certa faz toda a diferença. Explore nossa loja online e encontre a qualidade Stärke Parts para o seu veículo.",
+    en: "The right part makes all the difference. Explore our online store and find Stärke Parts quality for your vehicle.",
   },
   "store.cta": { pt: "Conheça nossa loja", en: "Explore our store" },
+  "store.categories": { pt: "Linhas de produtos", en: "Product lines" },
+  "store.brakes": { pt: "Freios", en: "Brakes" },
+  "store.suspension": { pt: "Suspensão", en: "Suspension" },
+  "store.filters": { pt: "Filtros", en: "Filters" },
+  "store.imageAlt": { pt: "Seleção de peças automotivas: disco de freio, amortecedor e filtros", en: "Automotive parts selection: brake disc, shock absorber and filters" },
+  "store.caption": { pt: "Precisão em cada detalhe.", en: "Precision in every detail." },
 
   /* Footer */
   "footer.tagline": { pt: "Oferecemos peças. Entregamos confiança.", en: "We offer parts. We deliver trust." },
