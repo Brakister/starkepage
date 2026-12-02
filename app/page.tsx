@@ -288,21 +288,48 @@ function StoryIntro() {
       </article>
 
       <article className="story-slide story-slide--n2">
-        <div className="story-contact">
-          <div className="story-contact__col story-appear">
-            <div className="story-contact__head">
-              <Eyebrow>{t("intro2.eyebrow")}</Eyebrow>
-              <h3 dangerouslySetInnerHTML={{ __html: t("intro2.title") }} />
+        <div className="story-channel story-contact">
+          <div className="story-channel__copy story-contact__col story-appear">
+            <Eyebrow light>{t("intro2.eyebrow")}</Eyebrow>
+            <h3 dangerouslySetInnerHTML={{ __html: t("intro2.title") }} />
+            <p className="story-channel__text story-contact__text">{t("intro2.text")}</p>
+            <div className="story-channel__actions">
+              <a className="story-channel__cta story-channel__cta--whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label={t("intro2.whatsapp")}>
+                <WhatsAppIcon />
+                {t("intro2.whatsapp")}
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a className="story-channel__pill-link" href={INSTAGRAM} target="_blank" rel="noreferrer">
+                <InstagramIcon />
+                @starkepremiumparts
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <p className="story-contact__text">{t("intro2.text")}</p>
-            <a className="text-link story-contact__link" href={WHATSAPP} target="_blank" rel="noreferrer">{t("intro2.cta")} <span>↗</span></a>
+            <div className="story-channel__tags">
+              <span>{t("intro2.tag1")}</span>
+              <span>{t("intro2.tag2")}</span>
+              <span>{t("intro2.tag3")}</span>
+            </div>
           </div>
-          <div className="story-chat-card story-appear">
-            <span className="story-chat-card__live"><i aria-hidden="true" />{t("intro2.live")}</span>
-            <WhatsAppIcon />
-            <strong>+55 11 95206-3102</strong>
-            <small>{t("intro2.phoneLabel")}</small>
-            <a className="story-contact__btn" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label={t("intro2.whatsapp")}><WhatsAppIcon /> {t("intro2.whatsapp")} <span>↗</span></a>
+
+          <div className="story-channel__card story-chat-card story-appear">
+            <div className="story-channel__card-head">
+              <span className="story-channel__live story-channel__live--green"><i aria-hidden="true" />{t("intro2.live")}</span>
+              <span className="story-channel__card-kicker">WHATSAPP</span>
+            </div>
+            <div className="story-chat-card__main">
+              <div className="story-chat-card__icon" aria-hidden="true">
+                <WhatsAppIcon />
+              </div>
+              <div className="story-chat-card__identity">
+                <strong>+55 11 95206-3102</strong>
+                <small>{t("intro2.phoneLabel")}</small>
+              </div>
+            </div>
+            <a className="story-chat-card__quick" href={WHATSAPP} target="_blank" rel="noreferrer">
+              <span>{t("intro2.cardAction")}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
             <div className="story-chat-card__foot">
               <a className="story-contact__handle" href={INSTAGRAM} target="_blank" rel="noreferrer"><InstagramIcon />@starkepremiumparts <span>↗</span></a>
               <span className="story-contact__note">{t("intro2.note")}</span>
@@ -312,40 +339,71 @@ function StoryIntro() {
       </article>
 
       <article className="story-slide story-slide--n3">
-        <div className="story-ml">
-          <img src="/mercadolivre.png" alt="Mercado Livre" className="story-ml__logo story-appear" loading="lazy" decoding="async" />
-          <div className="story-ml__badge story-appear">
-            <span className="story-ml__badge-dot" />
-            {t("intro4.badge")}
-          </div>
-          <div className="story-ml__content story-appear">
+        <div className="story-channel story-ml">
+          <div className="story-channel__copy story-ml__content story-appear">
             <Eyebrow light>{t("intro4.eyebrow")}</Eyebrow>
             <h3 dangerouslySetInnerHTML={{ __html: t("intro4.title") }} />
-            <p>{t("intro4.text")}</p>
-            <a className="story-ml__link" href="https://www.mercadolivre.com.br/pagina/starkeparts2600" target="_blank" rel="noreferrer">
-              <svg className="story-ml__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9m-9 9a9 9 0 0 1 9-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              {t("intro4.cta")} <span>↗</span>
-            </a>
+            <p className="story-channel__text">{t("intro4.text")}</p>
+            <div className="story-channel__actions">
+              <a className="story-channel__cta" href="https://www.mercadolivre.com.br/pagina/starkeparts2600" target="_blank" rel="noreferrer">
+                <svg className="story-ml__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9m-9 9a9 9 0 0 1 9-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                {t("intro4.cta")}
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span className="story-channel__domain">mercadolivre.com.br</span>
+            </div>
+            <div className="story-channel__tags">
+              <span>{t("intro4.tag1")}</span>
+              <span>{t("intro4.tag2")}</span>
+              <span>{t("intro4.tag3")}</span>
+            </div>
+          </div>
+
+          <div className="story-channel__card story-ml__card story-appear">
+            <div className="story-channel__card-head">
+              <span className="story-channel__live"><i aria-hidden="true" />{t("intro4.badge")}</span>
+              <span className="story-channel__card-kicker">{t("intro4.cardTag")}</span>
+            </div>
+            <div className="story-ml__brand">
+              <div className="story-ml__logo-wrap">
+                <img src="/mercadolivre.png" alt="Mercado Livre" className="story-ml__logo" loading="lazy" decoding="async" />
+              </div>
+              <div className="story-ml__brand-copy">
+                <strong>{t("intro4.cardTitle")}</strong>
+                <p>{t("intro4.cardText")}</p>
+              </div>
+            </div>
+            <div className="story-ml__metrics">
+              <div><strong>{t("intro4.metric1Value")}</strong><span>{t("intro4.metric1Label")}</span></div>
+              <div><strong>{t("intro4.metric2Value")}</strong><span>{t("intro4.metric2Label")}</span></div>
+              <div><strong>{t("intro4.metric3Value")}</strong><span>{t("intro4.metric3Label")}</span></div>
+            </div>
           </div>
         </div>
       </article>
 
       <article className="story-slide story-slide--n4" aria-labelledby="store-title">
-        <div className="store-showcase">
-          <div className="store-showcase__copy">
+        <div className="story-channel store-showcase">
+          <div className="story-channel__copy store-showcase__copy story-appear">
             <Eyebrow light>{t("store.eyebrow")}</Eyebrow>
             <h3 id="store-title">{t("store.title")}<br /><em>{t("store.titleAccent")}</em></h3>
-            <p>{t("store.text")}</p>
-            <a className="store-showcase__cta" href="https://loja.starkeparts.com" target="_blank" rel="noreferrer">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z" /><path d="M8 8V6a4 4 0 0 1 8 0v2" /></svg>
-              {t("store.cta")}
-            </a>
-            <span className="store-showcase__address">loja.starkeparts.com</span>
-            <div className="store-showcase__categories" aria-label={t("store.categories")}>
+            <p className="story-channel__text">{t("store.text")}</p>
+            <div className="story-channel__actions">
+              <a className="story-channel__cta store-showcase__cta" href="https://loja.starkeparts.com" target="_blank" rel="noreferrer">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z" /><path d="M8 8V6a4 4 0 0 1 8 0v2" /></svg>
+                {t("store.cta")}
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a className="story-channel__domain story-channel__domain--link" href="https://loja.starkeparts.com" target="_blank" rel="noreferrer">
+                loja.starkeparts.com
+              </a>
+            </div>
+            <div className="story-channel__tags store-showcase__categories" aria-label={t("store.categories")}>
               <span>{t("store.brakes")}</span><span>{t("store.suspension")}</span><span>{t("store.filters")}</span>
             </div>
           </div>
-          <figure className="store-showcase__visual">
+          <figure className="story-channel__card store-showcase__visual story-appear">
+            <span className="story-channel__live store-showcase__badge"><i aria-hidden="true" />{t("store.badge")}</span>
             <img src="/autoparts-hero.webp" alt={t("store.imageAlt")} loading="lazy" decoding="async" width="1672" height="941" />
             <figcaption>
               <span>STÄRKE PARTS</span>
