@@ -3927,7 +3927,7 @@
 }
 
 /* ============================================================ */
-/* Story intro — 3 scroll-driven slides before the informativos  */
+/* Story intro */
 /* ============================================================ */
 
 .story-intro {
@@ -3985,6 +3985,13 @@
   transform: scale(1.2);
   opacity: .1;
 }
+
+.story-slide--n4 { background: #0a0a09; color: #fff; }
+.story-slide--n4::before {
+  background: radial-gradient(ellipse at center, rgba(250, 206, 45, .12), transparent 70%);
+}
+.story-slide--n4 .story-ml__content p { font-size: 1rem; }
+.story-slide--n4 .story-ml__link { font-size: .875rem; }
 
 .story-ml {
   display: flex;

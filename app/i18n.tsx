@@ -145,6 +145,14 @@ export const copy: Record<string, Bilingual> = {
   "intro4.cta": { pt: "Visitar nossa loja", en: "Visit our store" },
   "intro4.badge": { pt: "LOJA OFICIAL", en: "OFFICIAL STORE" },
 
+  "store.eyebrow": { pt: "LOJA ONLINE STÄRKE PARTS", en: "STÄRKE PARTS ONLINE STORE" },
+  "store.title": { pt: "Conheça nossa loja", en: "Explore our store" },
+  "store.text": {
+    pt: "Encontre as peças para o seu veículo na nossa loja online.",
+    en: "Find parts for your vehicle in our online store.",
+  },
+  "store.cta": { pt: "Conheça nossa loja", en: "Explore our store" },
+
   /* Footer */
   "footer.tagline": { pt: "Oferecemos peças. Entregamos confiança.", en: "We offer parts. We deliver trust." },
   "footer.quickLinks": { pt: "Navegação", en: "Navigation" },

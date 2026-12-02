@@ -330,6 +330,17 @@ function StoryIntro() {
         </div>
       </article>
 
+      <article className="story-slide story-slide--n4" aria-labelledby="store-title">
+        <div className="story-ml">
+          <img src="/starke-parts-logo.png" alt="Stärke Parts" className="story-ml__logo story-appear" loading="lazy" decoding="async" />
+          <div className="story-ml__content story-appear">
+            <Eyebrow light>{t("store.eyebrow")}</Eyebrow>
+            <h3 id="store-title">{t("store.title")}</h3>
+            <p>{t("store.text")}</p>
+            <a className="story-ml__link" href="https://loja.starkeparts.com" target="_blank" rel="noreferrer">{t("store.cta")}</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>;
 }
