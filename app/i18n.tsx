@@ -128,6 +128,10 @@ export const copy: Record<string, Bilingual> = {
   "intro2.live": { pt: "ATENDIMENTO COMERCIAL", en: "COMMERCIAL SERVICE" },
   "intro2.phoneLabel": { pt: "WHATSAPP COMERCIAL", en: "BUSINESS WHATSAPP" },
   "intro2.cardAction": { pt: "Iniciar atendimento", en: "Start conversation" },
+  "intro2.previewMsg": {
+    pt: "Informe modelo, ano ou chassi e nossa equipe confirma a peça exata.",
+    en: "Share your model, year or VIN and our team confirms the exact part.",
+  },
   "intro2.tag1": { pt: "Cotação por Chassi", en: "VIN / Chassis Lookup" },
   "intro2.tag2": { pt: "Oficinas e Lojistas", en: "Workshops & Retailers" },
   "intro2.tag3": { pt: "Todo o Brasil", en: "Nationwide Shipping" },
@@ -173,6 +177,7 @@ export const copy: Record<string, Bilingual> = {
   },
   "store.cta": { pt: "Conheça nossa loja", en: "Explore our store" },
   "store.badge": { pt: "E-COMMERCE OFICIAL", en: "OFFICIAL E-COMMERCE" },
+  "store.liveTag": { pt: "CATÁLOGO ATIVO", en: "LIVE CATALOG" },
   "store.categories": { pt: "Linhas de produtos", en: "Product lines" },
   "store.brakes": { pt: "Freios", en: "Brakes" },
   "store.suspension": { pt: "Suspensão", en: "Suspension" },

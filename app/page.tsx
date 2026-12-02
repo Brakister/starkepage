@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback, useMemo, memo } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import {
   LanguageProvider,
@@ -281,7 +282,137 @@ function PanelHeading({ kicker, title, text }: { kicker: string; title: string; 
 function StoryIntro() {
   const { lang, t } = useLanguage();
   const WHATSAPP = lang === "en" ? WHATSAPP_EN : WHATSAPP_PT;
-  return <section className="story-intro" aria-label={t("intro.aria")}>
+  const storyRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const root = storyRef.current;
+    if (!root) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        const videoIntro = root.querySelector(".story-slide--n1 .institutional-video__intro");
+        const videoFrame = root.querySelector(".story-slide--n1 .institutional-video__frame");
+        if (videoIntro && videoFrame) {
+          const vtl = gsap.timeline({
+            scrollTrigger: { trigger: ".story-slide--n1", start: "top 75%", once: true },
+            defaults: { ease: "power3.out" },
+          });
+          vtl
+            .fromTo(videoIntro.querySelector(".eyebrow"), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6 })
+            .fromTo(videoIntro.querySelector("h2"), { y: 32, clipPath: "inset(0 0 100% 0)", opacity: 0 }, { y: 0, clipPath: "inset(0 0 0% 0)", opacity: 1, duration: 0.95, ease: "power4.out", clearProps: "clipPath" }, "-=0.35")
+            .fromTo(videoIntro.querySelector("p"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, "-=0.5")
+            .fromTo(videoFrame, { y: 36, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.9, ease: "power3.out" }, "-=0.65");
+        }
+
+        const slides = gsap.utils.toArray<HTMLElement>(".story-slide--n2, .story-slide--n3, .story-slide--n4", root);
+        slides.forEach((slide) => {
+          const copy = slide.querySelector(".story-channel__copy");
+          const card = slide.querySelector(".story-channel__card");
+          if (!copy || !card) return;
+
+          const eyebrow = copy.querySelector(".eyebrow");
+          const heading = copy.querySelector("h3");
+          const text = copy.querySelector(".story-channel__text");
+          const actions = copy.querySelectorAll(".story-channel__actions > *");
+          const tags = copy.querySelectorAll(".story-channel__tags > span");
+          const cardItems = card.querySelectorAll(".story-channel__card-head, .story-chat-card__main, .story-chat-card__bubble, .story-chat-card__quick, .story-chat-card__foot, .story-ml__brand, .story-ml__metrics > div, figcaption");
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: slide,
+              start: "top 74%",
+              once: true,
+            },
+            defaults: { ease: "power3.out" },
+          });
+
+          if (eyebrow) {
+            tl.fromTo(eyebrow, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55 });
+          }
+          if (heading) {
+            tl.fromTo(
+              heading,
+              { y: 34, clipPath: "inset(0 0 100% 0)", opacity: 0 },
+              { y: 0, clipPath: "inset(0 0 0% 0)", opacity: 1, duration: 0.95, ease: "power4.out", clearProps: "clipPath" },
+              "-=0.35"
+            );
+          }
+          if (text) {
+            tl.fromTo(text, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, "-=0.55");
+          }
+          if (actions.length) {
+            tl.fromTo(actions, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.08 }, "-=0.45");
+          }
+          if (tags.length) {
+            tl.fromTo(tags, { y: 12, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, stagger: 0.07, ease: "back.out(1.4)" }, "-=0.35");
+          }
+
+          tl.fromTo(
+            card,
+            { y: 42, scale: 0.95, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.9, ease: "power3.out", clearProps: "transform" },
+            0.12
+          );
+
+          if (cardItems.length) {
+            tl.fromTo(
+              cardItems,
+              { y: 16, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.5, stagger: 0.07 },
+              0.38
+            );
+          }
+        });
+
+        const storeImg = root.querySelector(".store-showcase__visual > img");
+        if (storeImg) {
+          gsap.fromTo(
+            storeImg,
+            { yPercent: -5, scale: 1.08 },
+            {
+              yPercent: 5,
+              scale: 1.04,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".story-slide--n4",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
+              },
+            }
+          );
+        }
+      }, root);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  const handleCardPointerMove = useCallback((event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width;
+    const py = (event.clientY - rect.top) / rect.height;
+    card.style.setProperty("--mx", `${(px * 100).toFixed(2)}%`);
+    card.style.setProperty("--my", `${(py * 100).toFixed(2)}%`);
+    card.style.setProperty("--rx", `${((px - 0.5) * 6).toFixed(2)}deg`);
+    card.style.setProperty("--ry", `${((0.5 - py) * 5).toFixed(2)}deg`);
+  }, []);
+
+  const handleCardPointerLeave = useCallback((event: React.PointerEvent<HTMLElement>) => {
+    const card = event.currentTarget;
+    card.style.setProperty("--mx", "50%");
+    card.style.setProperty("--my", "50%");
+    card.style.setProperty("--rx", "0deg");
+    card.style.setProperty("--ry", "0deg");
+  }, []);
+
+  return <section className="story-intro" ref={storyRef} aria-label={t("intro.aria")}>
     <div className="story-intro__pin">
       <article className="story-slide story-slide--n1">
         <InstitutionalVideoSection />
@@ -312,7 +443,11 @@ function StoryIntro() {
             </div>
           </div>
 
-          <div className="story-channel__card story-chat-card story-appear">
+          <div
+            className="story-channel__card story-chat-card story-appear"
+            onPointerMove={handleCardPointerMove}
+            onPointerLeave={handleCardPointerLeave}
+          >
             <div className="story-channel__card-head">
               <span className="story-channel__live story-channel__live--green"><i aria-hidden="true" />{t("intro2.live")}</span>
               <span className="story-channel__card-kicker">WHATSAPP</span>
@@ -325,6 +460,10 @@ function StoryIntro() {
                 <strong>+55 11 95206-3102</strong>
                 <small>{t("intro2.phoneLabel")}</small>
               </div>
+            </div>
+            <div className="story-chat-card__bubble" aria-hidden="true">
+              <span className="story-chat-card__typing"><i /><i /><i /></span>
+              <p>{t("intro2.previewMsg")}</p>
             </div>
             <a className="story-chat-card__quick" href={WHATSAPP} target="_blank" rel="noreferrer">
               <span>{t("intro2.cardAction")}</span>
@@ -359,7 +498,11 @@ function StoryIntro() {
             </div>
           </div>
 
-          <div className="story-channel__card story-ml__card story-appear">
+          <div
+            className="story-channel__card story-ml__card story-appear"
+            onPointerMove={handleCardPointerMove}
+            onPointerLeave={handleCardPointerLeave}
+          >
             <div className="story-channel__card-head">
               <span className="story-channel__live"><i aria-hidden="true" />{t("intro4.badge")}</span>
               <span className="story-channel__card-kicker">{t("intro4.cardTag")}</span>
@@ -402,8 +545,15 @@ function StoryIntro() {
               <span>{t("store.brakes")}</span><span>{t("store.suspension")}</span><span>{t("store.filters")}</span>
             </div>
           </div>
-          <figure className="story-channel__card store-showcase__visual story-appear">
-            <span className="story-channel__live store-showcase__badge"><i aria-hidden="true" />{t("store.badge")}</span>
+          <figure
+            className="story-channel__card store-showcase__visual story-appear"
+            onPointerMove={handleCardPointerMove}
+            onPointerLeave={handleCardPointerLeave}
+          >
+            <div className="store-showcase__top">
+              <span className="story-channel__live store-showcase__badge"><i aria-hidden="true" />{t("store.badge")}</span>
+              <span className="store-showcase__live-tag">{t("store.liveTag")}</span>
+            </div>
             <img src="/autoparts-hero.webp" alt={t("store.imageAlt")} loading="lazy" decoding="async" width="1672" height="941" />
             <figcaption>
               <span>STÄRKE PARTS</span>
