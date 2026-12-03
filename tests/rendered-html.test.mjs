@@ -7,6 +7,15 @@ test("renders every public route as an HTML document", async () => {
   const { default: worker } = await import(workerUrl.href);
 
   const routes = ["/", "/empresa", "/montadoras", "/produtos", "/fabricantes", "/unidades", "/logistica", "/atendimento", "/trabalhe-conosco"];
+  const sectionTitles = {
+    "/empresa": "Sobre a Stärke",
+    "/montadoras": "Montadoras atendidas",
+    "/produtos": "Produtos",
+    "/fabricantes": "Fabricantes",
+    "/unidades": "Nossas unidades",
+    "/logistica": "Logística",
+    "/atendimento": "Atendimento comercial",
+  };
 
   for (const route of routes) {
     const response = await worker.fetch(
@@ -34,8 +43,13 @@ test("renders every public route as an HTML document", async () => {
     }
     if (route !== "/" && route !== "/trabalhe-conosco") {
       assert.match(html, /main--section/, route);
+      assert.ok(html.includes(`<h2 id="explore-heading">${sectionTitles[route]}</h2>`), route);
+    }
+    if (route === "/") {
+      assert.match(html, /<a class="hero-quote" href="\/atendimento#cotacao">Solicitar cotação<\/a>/);
     }
     if (route === "/atendimento") {
+      assert.match(html, /<section class="vehicle-quote" id="cotacao"/);
       assert.match(html, /id="service-faq-toggle"/);
       assert.match(html, /aria-expanded="false"/);
       assert.equal((html.match(/class="faq-item"/g) ?? []).length, 0);

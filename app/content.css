@@ -2,6 +2,22 @@
 .text-nowrap { white-space: nowrap; }
 .main--section .experience { padding-top: 130px; }
 .main--section .section-intro { margin-bottom: 28px; }
+.experience > .section-intro--internal h2 { grid-column: 1 / -1; }
+.hero-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #080808;
+  font-size: 14px;
+  font-weight: 800;
+}
+.hero-quote:hover { background: #ffe477; }
+.hero-quote:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+#cotacao { scroll-margin-top: 100px; }
 .company-overview { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin: 40px 0 64px; }
 .company-overview h4 { margin: 0 0 20px; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
 .company-overview h5 { margin: 24px 0 12px; font-size: 18px; }

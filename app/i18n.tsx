@@ -76,6 +76,7 @@ export const copy: Record<string, Bilingual> = {
   "hero.line2": { pt: "começa na", en: "begins with" },
   "hero.line3": { pt: "peça certa.", en: "the right part." },
   "hero.hint": { pt: "ROLE PARA EXPLORAR", en: "SCROLL TO EXPLORE" },
+  "hero.quote": { pt: "Solicitar cotação", en: "Request a quote" },
   "ticker.aria": { pt: "Montadoras atendidas", en: "Automakers we serve" },
 
   /* Explore */
@@ -408,7 +409,7 @@ export const copy: Record<string, Bilingual> = {
   "prod.contextCtaAria": { pt: "Ações para consultar peças e fabricantes", en: "Actions to ask about parts and manufacturers" },
   "quote.eyebrow": { pt: "CONSULTA PERSONALIZADA", en: "PERSONALIZED INQUIRY" },
   "quote.title": { pt: "Encontre a peça para o seu veículo.", en: "Find the part for your vehicle." },
-  "quote.text": { pt: "Informe os dados disponíveis. Nossa equipe confirma aplicação, fabricante e disponibilidade pelo WhatsApp.", en: "Share the details you have. Our team confirms fitment, manufacturer and availability via WhatsApp." },
+  "quote.text": { pt: "Informe a montadora, o modelo, o ano e a peça que procura. Se tiver o chassi, inclua-o. Nossa equipe confirma a compatibilidade e a disponibilidade pelo WhatsApp.", en: "Enter the automaker, model, year and part you need. Include the VIN if you have it. Our team confirms fitment and availability via WhatsApp." },
   "quote.name": { pt: "Seu nome", en: "Your name" },
   "quote.brand": { pt: "Montadora", en: "Automaker" },
   "quote.model": { pt: "Modelo do veículo", en: "Vehicle model" },
@@ -450,7 +451,6 @@ export const copy: Record<string, Bilingual> = {
   },
   "str.phone": { pt: "TELEFONE", en: "PHONE" },
   "str.cardAria": { pt: "Ligar para a unidade {city}", en: "Call the {city} unit" },
-  "str.cardCta": { pt: "Consultar atendimento", en: "Inquire about service" },
   "str.coverEyebrow": { pt: "REDE STÄRKE PARTS", en: "STÄRKE PARTS NETWORK" },
   "str.coverHeading": {
     pt: "Quatro operações.<br /><em>Um mesmo padrão.</em>",
@@ -606,6 +606,16 @@ export const tabs = [
 ] as const;
 
 export type TabId = (typeof tabs)[number]["id"] | "logistica";
+
+export const sectionTitles = {
+  institucional: { pt: "Sobre a Stärke", en: "About Stärke" },
+  aplicacoes: { pt: "Montadoras atendidas", en: "Automakers we serve" },
+  produtos: { pt: "Produtos", en: "Products" },
+  fabricantes: { pt: "Fabricantes", en: "Manufacturers" },
+  estrutura: { pt: "Nossas unidades", en: "Our locations" },
+  logistica: { pt: "Logística", en: "Logistics" },
+  atendimento: { pt: "Atendimento comercial", en: "Sales support" },
+} satisfies Record<TabId, { pt: string; en: string }>;
 
 export const vehicleBrands = [
   {

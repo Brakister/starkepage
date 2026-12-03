@@ -9,6 +9,7 @@ import {
   LanguageProvider,
   useLanguage,
   heroWords,
+  sectionTitles,
   tabs as translatedTabs,
   type TabId,
   vehicleBrands,
@@ -140,7 +141,7 @@ function RotatingWord() {
   </span>;
 }
 
-function HeroInvite() {
+function HeroInvite({ showQuote }: { showQuote: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
 
@@ -170,6 +171,7 @@ function HeroInvite() {
         <span className="hero-line hero-line--red">{t("hero.line3")}</span>
       </h1>
       <div className="hero-card__foot">
+        {showQuote && <a className="hero-quote" href="/atendimento#cotacao">{t("hero.quote")}</a>}
         <span className="hero-rule" />
         <span className="hero-hint">{t("hero.hint")}</span>
       </div>
@@ -249,7 +251,7 @@ function VehicleQuoteForm() {
     window.open(`https://wa.me/5511952063102?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
-  return <section className="vehicle-quote" aria-labelledby="vehicle-quote-title">
+  return <section className="vehicle-quote" id="cotacao" aria-labelledby="vehicle-quote-title" tabIndex={-1}>
     <div className="vehicle-quote__intro"><Eyebrow light>{t("quote.eyebrow")}</Eyebrow><h4 id="vehicle-quote-title">{t("quote.title")}</h4><p>{t("quote.text")}</p></div>
     <form className="vehicle-quote__form" onSubmit={submit}>
       <label><span>{t("quote.name")}</span><input name="name" autoComplete="name" required /></label>
@@ -570,8 +572,8 @@ function StoryIntro() {
 
 const MemoStoryIntro = memo(StoryIntro);
 
-function HeroSection() {
-  return <section className="hero" aria-labelledby="hero-title"><HeroBackdrop /><HeroInvite /><HeroMarkOne /><div className="hero-meta"><span>SÃO PAULO · SOROCABA · CAMPINAS · SANTOS</span><span>EST. 2016</span></div></section>;
+function HeroSection({ showQuote }: { showQuote: boolean }) {
+  return <section className="hero" aria-labelledby="hero-title"><HeroBackdrop /><HeroInvite showQuote={showQuote} /><HeroMarkOne /><div className="hero-meta"><span>SÃO PAULO · SOROCABA · CAMPINAS · SANTOS</span><span>EST. 2016</span></div></section>;
 }
 const MemoHero = memo(HeroSection);
 
@@ -905,11 +907,11 @@ function ManufacturersPanel() {
   </div>;
 }
 
-function StructurePanel({ onContact }: { onContact: () => void }) {
+function StructurePanel() {
   const { lang, t } = useLanguage();
   return <div className="structure-page">
     <PanelHeading kicker={t("str.kicker")} title={t("str.title")} text={t("str.text")} />
-    <div className="locations-grid">{locations.map(location => <article className="location-card" data-city={location.city} key={location.code}><div className="location-top"><span>{location.code}</span><span>{location.type[lang]}</span></div><h4>{location.city}</h4><p className="location-area">{location.area[lang]}</p><a className="location-address" href={location.addressHref} target="_blank" rel="noreferrer" aria-label={`Endereço ${location.city}`}><span>{location.address}</span></a><a className="location-phone" href={location.phoneHref} aria-label={t("str.cardAria").replace("{city}", location.city)}><span>{t("str.phone")}</span><strong>{location.phone}</strong></a><p>{location.description[lang]}</p><ul>{location.capabilities.map(item => <li key={item[lang]}>{item[lang]}</li>)}</ul><button onClick={onContact}>{t("str.cardCta")}</button></article>)}</div>
+    <div className="locations-grid">{locations.map(location => <article className="location-card" data-city={location.city} key={location.code}><div className="location-top"><span>{location.code}</span><span>{location.type[lang]}</span></div><h4>{location.city}</h4><p className="location-area">{location.area[lang]}</p><a className="location-address" href={location.addressHref} target="_blank" rel="noreferrer" aria-label={`Endereço ${location.city}`}><span>{location.address}</span></a><a className="location-phone" href={location.phoneHref} aria-label={t("str.cardAria").replace("{city}", location.city)}><span>{t("str.phone")}</span><strong>{location.phone}</strong></a><p>{location.description[lang]}</p><ul>{location.capabilities.map(item => <li key={item[lang]}>{item[lang]}</li>)}</ul></article>)}</div>
     <aside className="coverage-banner"><Eyebrow light>{t("str.coverEyebrow")}</Eyebrow><h4 dangerouslySetInnerHTML={{ __html: t("str.coverHeading") }} /><p>{t("str.coverText")}</p></aside>
     <div className="subsection-heading"><Eyebrow>{t("str.secEyebrow")}</Eyebrow><h4 dangerouslySetInnerHTML={{ __html: t("str.secHeading") }} /><p className="subsection-description">{t("str.secDesc")}</p></div>
     <div className="journey-list">{operationalJourney.map(item => <article className="journey-item" key={item.step}><span>{item.step}</span><h5>{item.title[lang]}</h5><p>{item.text[lang]}</p></article>)}</div>
@@ -958,7 +960,7 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
   const [isHome, setIsHome] = useState(showIntro);
 
   useEffect(() => {
-    if (isHome || window.scrollY > 0) return;
+    if (isHome || window.location.hash === "#cotacao" || window.scrollY > 0) return;
 
     const scrollTimer = window.setTimeout(() => {
       if (window.scrollY > 0) return;
@@ -1035,13 +1037,13 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
       return;
     }
 
-    updateSection();
-    document.querySelector(".hero")?.animate([
-      { opacity: 0 },
-      { opacity: 1 },
-    ], {
+    flushSync(updateSection);
+    const page = document.getElementById("topo");
+    page?.getAnimations().find(animation => animation.id === "section-enter")?.cancel();
+    page?.animate([{ opacity: 0.2 }, { opacity: 1 }], {
+      id: "section-enter",
       duration: 420,
-      easing: "cubic-bezier(.2, .75, .25, 1)",
+      easing: "ease-out",
     });
   }, []);
 
@@ -1073,9 +1075,13 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
         {tabs.map(tab => <button key={tab.id} className={active === tab.id ? "is-active" : ""} aria-current={active === tab.id ? "page" : undefined} tabIndex={mobileMenuOpen ? 0 : -1} onClick={() => changeTab(tab.id)}><span>{tab.number}</span>{tab.label}</button>)}
       </nav>
     </header>
-    <MemoHero />
+    <MemoHero showQuote={isHome} />
     {isHome && <><MemoTicker /><MemoStoryIntro /></>}
-    <section className="experience" id="explore" aria-labelledby="explore-heading"><div className="section-intro"><Eyebrow>{t("explore.eyebrow")}</Eyebrow><h2 id="explore-heading" dangerouslySetInnerHTML={{ __html: t("explore.heading") }} /><p>{t("explore.desc")}</p></div><article key={active} className="tab-panel tab-panel--in" role="tabpanel" id={`panel-${active}`} tabIndex={0}>{active === "institucional" && <InstitutionalPanel onContact={onContact} />}{active === "aplicacoes" && <ApplicationsPanel />}{active === "produtos" && <ProductsPanel />}{active === "fabricantes" && <ManufacturersPanel />}{active === "estrutura" && <StructurePanel onContact={onContact} />}{active === "logistica" && <LogisticsPanel onContact={onContact} />}{active === "atendimento" && <ServicePanel />}</article></section>
+    <section className="experience" id="explore" aria-labelledby="explore-heading">{isHome ? (
+      <div className="section-intro"><Eyebrow>{t("explore.eyebrow")}</Eyebrow><h2 id="explore-heading" dangerouslySetInnerHTML={{ __html: t("explore.heading") }} /><p>{t("explore.desc")}</p></div>
+    ) : (
+      <div className="section-intro section-intro--internal"><Eyebrow>STÄRKE PARTS</Eyebrow><h2 id="explore-heading">{sectionTitles[active][language]}</h2></div>
+    )}<article key={active} className="tab-panel tab-panel--in" role="tabpanel" id={`panel-${active}`} tabIndex={0}>{active === "institucional" && <InstitutionalPanel onContact={onContact} />}{active === "aplicacoes" && <ApplicationsPanel />}{active === "produtos" && <ProductsPanel />}{active === "fabricantes" && <ManufacturersPanel />}{active === "estrutura" && <StructurePanel />}{active === "logistica" && <LogisticsPanel onContact={onContact} />}{active === "atendimento" && <ServicePanel />}</article></section>
     <MemoClosing />
     <a className="floating-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label={t("floatWhatsapp")} onClick={() => trackEvent("whatsapp_click", { source: "floating_button" })}><WhatsAppIcon /><span>{t("floatWhatsapp")}</span></a>
     <MemoFooter />
