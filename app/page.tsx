@@ -958,6 +958,29 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
   const [isHome, setIsHome] = useState(showIntro);
 
   useEffect(() => {
+    if (isHome || window.scrollY > 0) return;
+
+    const scrollTimer = window.setTimeout(() => {
+      if (window.scrollY > 0) return;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("explore")?.scrollIntoView({
+        behavior: reduceMotion ? "instant" : "smooth",
+        block: "start",
+      });
+    }, 3000);
+
+    const cancelOnScroll = () => {
+      if (window.scrollY > 0) window.clearTimeout(scrollTimer);
+    };
+    window.addEventListener("scroll", cancelOnScroll, { passive: true });
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      window.removeEventListener("scroll", cancelOnScroll);
+    };
+  }, [active, isHome]);
+
+  useEffect(() => {
     let scrollFrame = 0;
     let lastScrolled = window.scrollY > 28;
     const listener = () => {
