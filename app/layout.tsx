@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./expanded.css";
 import "./content.css";
@@ -155,6 +156,7 @@ export default function RootLayout({
       </head>
       <body className={`antialiased ${montserrat.variable}`}>
         {children}
+        <Analytics />
       </body>
     </html>
   );

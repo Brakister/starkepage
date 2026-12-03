@@ -13,3 +13,4 @@ next-env.d.ts
 # fontes baixadas locais
 *.zip
 public/fonts/
+.vercel
