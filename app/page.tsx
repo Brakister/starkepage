@@ -1037,8 +1037,8 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
 
     updateSection();
     document.querySelector(".hero")?.animate([
-      { opacity: 0, transform: "scale(1.025)" },
-      { opacity: 1, transform: "scale(1)" },
+      { opacity: 0 },
+      { opacity: 1 },
     ], {
       duration: 420,
       easing: "cubic-bezier(.2, .75, .25, 1)",
