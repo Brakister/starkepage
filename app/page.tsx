@@ -457,7 +457,7 @@ function StoryIntro() {
                 <WhatsAppIcon />
               </div>
               <div className="story-chat-card__identity">
-                <strong>+55 11 95206-3102</strong>
+                <strong>Starke Parts</strong>
                 <small>{t("intro2.phoneLabel")}</small>
               </div>
             </div>
