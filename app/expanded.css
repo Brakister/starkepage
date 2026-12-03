@@ -6841,13 +6841,11 @@
 /* 10: quieter glass header with precise active indication. */
 .masthead {
   height: 78px;
-  border-bottom: 1px solid transparent;
-  background: linear-gradient(180deg, rgba(4,4,4,.72), rgba(4,4,4,.08));
+  background: linear-gradient(180deg, rgba(4,4,4,.72), transparent);
 }
 
 .masthead--scrolled,
 .masthead--menu-open {
-  border-bottom-color: rgba(255,255,255,.1);
   background: rgba(7,7,7,.88);
   box-shadow: 0 10px 30px rgba(0,0,0,.18);
   -webkit-backdrop-filter: blur(16px);

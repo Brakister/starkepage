@@ -29,10 +29,10 @@ test("renders every public route as an HTML document", async () => {
     const canonical = `https://starkeparts.com${route === "/" ? "/" : route}`;
     assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1, `${route} has one canonical URL`);
     assert.ok(html.includes(`href="${canonical}"`), `${route} has its own canonical URL`);
-    if (route === "/") {
-      assert.match(html, /class="hero"/, "Home keeps its introduction");
-    } else if (route !== "/trabalhe-conosco") {
-      assert.doesNotMatch(html, /class="hero"/, route + " opens without the home introduction");
+    if (route !== "/trabalhe-conosco") {
+      assert.match(html, /<section class="hero"[^]*?<section class="experience"/, route + " opens with the hero before the section content");
+    }
+    if (route !== "/" && route !== "/trabalhe-conosco") {
       assert.match(html, /main--section/, route);
     }
     if (route === "/atendimento") {

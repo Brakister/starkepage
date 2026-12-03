@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback, useMemo, memo } from "react";
+import { flushSync } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
@@ -638,7 +639,7 @@ function FooterSection() {
   const whatsapp = lang === "en" ? WHATSAPP_EN : WHATSAPP_PT;
   return <footer className="footer footer--refined">
     <div className="footer-brand">
-      <Link className="wordmark" href="/" aria-label={t("nav.home")}><img src="/starke-parts-logo.png" alt="" loading="lazy" decoding="async" /></Link>
+      <a className="wordmark" href="/" aria-label={t("nav.home")}><img src="/starke-parts-logo.png" alt="" loading="lazy" decoding="async" /></a>
       <p>{t("footer.tagline")}</p>
       <span className="footer-presence">São Paulo · Sorocaba · Campinas · Santos</span>
     </div>
@@ -955,12 +956,6 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
   const [scrolled, setScrolled] = useState(() => typeof window !== "undefined" && window.scrollY > 28);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isHome, setIsHome] = useState(showIntro);
-  const activeSectionMounted = useRef(false);
-
-  const scrollToExplore = useCallback(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("explore")?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
-  }, []);
 
   useEffect(() => {
     let scrollFrame = 0;
@@ -985,16 +980,6 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
   }, []);
 
   useEffect(() => {
-    if (activeSectionMounted.current) {
-      const scrollTimer = window.setTimeout(scrollToExplore, 80);
-      return () => {
-        window.clearTimeout(scrollTimer);
-      };
-    }
-    activeSectionMounted.current = true;
-  }, [active, scrollToExplore]);
-
-  useEffect(() => {
     const onPopState = () => {
       const path = window.location.pathname;
       const id = (Object.keys(routes) as TabId[]).find(key => routes[key] === path);
@@ -1005,24 +990,37 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
     return () => window.removeEventListener("popstate", onPopState);
   }, [initialSection]);
 
-  const changeTab = useCallback((id: TabId, shouldScroll = true) => {
-    setMobileMenuOpen(false);
-    setIsHome(false);
-    setActive(current => {
-      if (current !== id || window.location.pathname !== routes[id]) {
-        const path = routes[id];
-        if (window.location.pathname !== path) {
-          window.history.pushState({ tab: id }, "", path);
-        }
+  const changeTab = useCallback((id: TabId) => {
+    const path = routes[id];
+    const updateSection = () => {
+      setMobileMenuOpen(false);
+      setIsHome(false);
+      if (window.location.pathname !== path) {
+        window.history.pushState({ tab: id }, "", path);
       }
-      return id;
-    });
-    if (shouldScroll) {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(scrollToExplore);
-      });
+      setActive(id);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    if (window.location.pathname === path || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      updateSection();
+      return;
     }
-  }, [scrollToExplore]);
+
+    if (document.startViewTransition) {
+      document.startViewTransition(() => flushSync(updateSection));
+      return;
+    }
+
+    updateSection();
+    document.querySelector(".hero")?.animate([
+      { opacity: 0, transform: "scale(1.025)" },
+      { opacity: 1, transform: "scale(1)" },
+    ], {
+      duration: 420,
+      easing: "cubic-bezier(.2, .75, .25, 1)",
+    });
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -1039,7 +1037,8 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
     {isHome && <SiteOpening />}
     <main id="topo" className={`main--ready ${isHome ? "" : "main--section"}`}>
     <header className={`masthead ${scrolled ? "masthead--scrolled" : ""} ${mobileMenuOpen ? "masthead--menu-open" : ""}`}>
-      <Link className="wordmark" href="/" aria-label={t("nav.home")} onClick={() => setMobileMenuOpen(false)}><img src="/starke-parts-logo.png" alt="" /></Link>
+      {/* Reload the home route because section navigation updates the URL through the History API. */}
+      <a className="wordmark" href="/" aria-label={t("nav.home")}><img src="/starke-parts-logo.png" alt="" /></a>
       <nav className="desktop-nav" aria-label={t("nav.aria")}>
         {tabs.slice(0, 6).map(tab => <button key={tab.id} className={active === tab.id ? "is-active" : ""} aria-current={active === tab.id ? "page" : undefined} onClick={() => changeTab(tab.id)}>{tab.label}</button>)}
       </nav>
@@ -1051,7 +1050,8 @@ function StarkePageContent({ initialSection = "institucional", showIntro = false
         {tabs.map(tab => <button key={tab.id} className={active === tab.id ? "is-active" : ""} aria-current={active === tab.id ? "page" : undefined} tabIndex={mobileMenuOpen ? 0 : -1} onClick={() => changeTab(tab.id)}><span>{tab.number}</span>{tab.label}</button>)}
       </nav>
     </header>
-    {isHome && <><MemoHero /><MemoTicker /><MemoStoryIntro /></>}
+    <MemoHero />
+    {isHome && <><MemoTicker /><MemoStoryIntro /></>}
     <section className="experience" id="explore" aria-labelledby="explore-heading"><div className="section-intro"><Eyebrow>{t("explore.eyebrow")}</Eyebrow><h2 id="explore-heading" dangerouslySetInnerHTML={{ __html: t("explore.heading") }} /><p>{t("explore.desc")}</p></div><article key={active} className="tab-panel tab-panel--in" role="tabpanel" id={`panel-${active}`} tabIndex={0}>{active === "institucional" && <InstitutionalPanel onContact={onContact} />}{active === "aplicacoes" && <ApplicationsPanel />}{active === "produtos" && <ProductsPanel />}{active === "fabricantes" && <ManufacturersPanel />}{active === "estrutura" && <StructurePanel onContact={onContact} />}{active === "logistica" && <LogisticsPanel onContact={onContact} />}{active === "atendimento" && <ServicePanel />}</article></section>
     <MemoClosing />
     <a className="floating-whatsapp" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label={t("floatWhatsapp")} onClick={() => trackEvent("whatsapp_click", { source: "floating_button" })}><WhatsAppIcon /><span>{t("floatWhatsapp")}</span></a>
