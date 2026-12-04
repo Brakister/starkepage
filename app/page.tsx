@@ -106,6 +106,7 @@ function RotatingWord() {
   const activeIdx = idx % words.length;
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setIdx((i) => (i + 1) % words.length);
     }, 2400);
@@ -114,29 +115,18 @@ function RotatingWord() {
 
   useEffect(() => {
     const el = accentRef.current;
-    if (!el) return;
-    const letters = el.querySelectorAll(".invite-letter");
-    gsap.fromTo(letters,
-      { opacity: 0, transform: "translateY(.42em) rotateX(-80deg) scale(.84)" },
-      {
-        opacity: 1,
-        transform: "translateY(0) rotateX(0deg) scale(1)",
-        duration: 0.6,
-        ease: "power3.out",
-        stagger: 0.05,
-        clearProps: "transform",
-      }
-    );
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(el,
+        { opacity: 0, y: ".18em" },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", clearProps: "opacity,transform" }
+      );
+    }, el);
+    return () => ctx.revert();
   }, [idx, lang]);
 
   return <span className="invite-accent-group">
-    <span className="invite-fade--accent" ref={accentRef} key={`${lang}-${activeIdx}`} aria-label={words[activeIdx]}>
-      {Array.from(words[activeIdx]).map((letter, charIndex) => <span
-        className="invite-letter"
-        aria-hidden="true"
-        key={`${letter}-${charIndex}`}
-      >{letter === " " ? "\u00a0" : letter}</span>)}
-    </span>
+    <span className="invite-fade--accent" ref={accentRef} key={`${lang}-${activeIdx}`}>{words[activeIdx]}</span>
     <span className="invite-accent-ghost" aria-hidden="true">{widest}</span>
   </span>;
 }
@@ -146,12 +136,13 @@ function HeroInvite({ showQuote }: { showQuote: boolean }) {
   const { t } = useLanguage();
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.fromTo(".hero-title",
-        { clipPath: "inset(0 0 100% 0)" },
-        { clipPath: "inset(0 0 0% 0)", duration: 1.4, onComplete: () => gsap.set(".hero-title", { clipPath: "none" }) },
-        0.5
+      tl.fromTo(".hero-line",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.75, stagger: 0.12, clearProps: "opacity,transform" },
+        0
       );
       tl.fromTo(".hero-card__foot",
         { opacity: 0, y: 22 },
@@ -165,7 +156,7 @@ function HeroInvite({ showQuote }: { showQuote: boolean }) {
 
   return (
     <div className="hero-card" id="hero-title" ref={cardRef}>
-<h1 className="hero-title">
+      <h1 className="hero-title">
         <span className="hero-line"><RotatingWord /></span>
         <span className="hero-line">{t("hero.line2")}</span>
         <span className="hero-line hero-line--red">{t("hero.line3")}</span>
