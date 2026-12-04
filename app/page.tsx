@@ -117,16 +117,18 @@ function RotatingWord() {
     const el = accentRef.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(el,
-        { opacity: 0, y: ".18em" },
-        { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", clearProps: "opacity,transform" }
+      gsap.fromTo(el.querySelectorAll(".invite-letter"),
+        { yPercent: 110, rotationX: -75 },
+        { yPercent: 0, rotationX: 0, duration: 0.5, stagger: 0.045, ease: "power3.out", clearProps: "transform" }
       );
     }, el);
     return () => ctx.revert();
   }, [idx, lang]);
 
   return <span className="invite-accent-group">
-    <span className="invite-fade--accent" ref={accentRef} key={`${lang}-${activeIdx}`}>{words[activeIdx]}</span>
+    <span className="invite-fade--accent" ref={accentRef} key={`${lang}-${activeIdx}`} aria-label={words[activeIdx]}>
+      {Array.from(words[activeIdx]).map((letter, charIndex) => <span className="invite-letter" aria-hidden="true" key={charIndex}>{letter === " " ? "\u00a0" : letter}</span>)}
+    </span>
     <span className="invite-accent-ghost" aria-hidden="true">{widest}</span>
   </span>;
 }
